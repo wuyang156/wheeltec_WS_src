@@ -1,0 +1,48 @@
+1. wheeltec_rtabmapviz.launch.py - RTAB-Map专用可视化
+功能：启动 RTAB-Map 自带的专用可视化工具 rtabmapviz。
+
+特点：
+
+🗺️ 3D点云地图显示 - 实时显示3D环境重建
+
+📍 地图管理界面 - 查看和操作地图数据库
+
+🔍 特征点显示 - 显示视觉特征匹配点
+
+📊 统计信息 - 显示SLAM算法性能指标
+
+🎯 交互式控制 - 地图保存、加载、导出功能
+
+包含节点：
+
+rtabmapviz - RTAB-Map专用可视化节点
+
+配置参数：
+
+python
+parameters=[{
+    'queue_size':20,
+    'frame_id':'camera_link',  # 使用相机坐标系
+    'use_sim_time':use_sim_time,
+    'subscribe_depth':True     # 订阅深度数据
+}]
+2. wheeltec_rviz.launch.py - 通用ROS2可视化
+功能：启动 RViz2 并加载 Wheeltec 预配置的可视化界面。
+
+特点：
+
+👁️ 多传感器显示 - 激光、相机、IMU等
+
+🤖 机器人模型 - 显示URDF机器人模型
+
+🗺️ 2D导航显示 - 地图、路径、代价地图
+
+📍 TF坐标系 - 显示坐标变换关系
+
+🎮 交互工具 - 目标设置、测量工具
+
+配置：
+
+加载预定义的RViz配置文件：wheeltec.rviz
+
+包含所有常用显示项的预设布局

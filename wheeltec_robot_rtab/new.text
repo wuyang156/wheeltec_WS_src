@@ -1,0 +1,67 @@
+1. rtabmap.launch.py - 通用RTAB-Map SLAM
+功能：启动完整的RTAB-Map SLAM系统，使用激光雷达+RGB-D相机进行3D建图。
+
+包含节点：
+
+rgbd_sync - RGB和深度图像同步
+
+icp_odometry - 基于激光的里程计
+
+rtabmap - 主要的SLAM建图节点
+
+特点：
+
+支持 3D点云地图（不只是2D）
+
+使用 ICP激光里程计 + 视觉特征
+
+可切换 SLAM模式 和 定位模式
+
+2. rtabmap_localization.launch.py - 定位模式
+功能：在已有地图中进行定位，不更新地图。
+
+使用场景：
+
+地图已建好，只需要定位和导航
+
+节省计算资源（不进行地图更新）
+
+特点：
+
+Mem/IncrementalMemory':'False' - 禁用增量地图更新
+
+Mem/InitWMWithAllNodes':'True' - 加载所有地图节点
+
+3. wheeltec_nav2_rtab.launch.py - 完整导航系统
+功能：集成 Nav2导航栈 + RTAB-Map定位 的完整系统。
+
+包含组件：
+
+机器人底盘 (wheeltec_robot)
+
+激光雷达 (wheeltec_lidar)
+
+摄像头 (wheeltec_camera)
+
+Nav2导航栈 (slam_launch.py / localization_launch.py)
+
+RTAB-Map定位 (wheeltec_localization - 被注释)
+
+特点：
+
+完整的 自主导航解决方案
+
+支持 SLAM建图 和 定位导航 模式切换
+
+集成 路径规划、避障、恢复行为
+
+4. wheeltec_slam_rtab.launch.py - Wheeltec专用SLAM
+功能：专门为Wheeltec机器人配置的RTAB-Map SLAM系统。
+
+包含组件：
+
+机器人底盘、激光雷达、摄像头
+
+RTAB-Map同步和SLAM节点
+
+支持 SLAM模式 和 定位模式 切换
